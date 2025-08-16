@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - STCSS E-Portal</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <!-- Chart.js for charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.0/dist/chart.min.js"></script>
+    <link rel="stylesheet" href="../src/css/main.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h3>STCSS Admin</h3>
+        </div>
+        <ul class="list-unstyled components">
+            <li class="active" data-section="dashboard">
+                <a href="#dashboardSubmenu" data-bs-toggle="collapse" aria-expanded="true" class="dropdown-toggle"><i class="fas fa-chart-line"></i> <span>Dashboard</span></a>
+                <ul class="collapse list-unstyled collapse-menu show" id="dashboardSubmenu">
+                    <li><a href="#" data-tab="overview">Overview</a></li>
+                </ul>
+            </li>
+            <li data-section="user-management">
+                <a href="#userManagementSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fas fa-users-cog"></i> <span>User Management</span></a>
+                <ul class="collapse list-unstyled collapse-menu" id="userManagementSubmenu">
+                    <li><a href="#" data-tab="user-directory">User Directory</a></li>
+                    <li><a href="#" data-tab="add-new-user">Add New User</a></li>
+                    <li><a href="#" data-tab="bulk-user-import">Bulk User Import</a></li>
+                    <li><a href="#" data-tab="password-reset">Password Reset/Management</a></li>
+                </ul>
+            </li>
+            <li data-section="student-management">
+                <a href="#studentManagementSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fas fa-user-graduate"></i> <span>Student Management</span></a>
+                <ul class="collapse list-unstyled collapse-menu" id="studentManagementSubmenu">
+                    <li><a href="#" data-tab="student-directory">Student Directory</a></li>
+                    <li><a href="#" data-tab="add-new-student">Add New Student</a></li>
+                    <li><a href="#" data-tab="edit-student-profile">Edit Student Profile</a></li>
+                    <li><a href="#" data-tab="student-promotions">Student Promotions</a></li>
+                    <li><a href="#" data-tab="student-status-change">Student Status Change</a></li>
+                </ul>
+            </li>
+            <li data-section="staff-management">
+                <a href="#staffManagementSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fas fa-chalkboard-teacher"></i> <span>Staff Management</span></a>
+                <ul class="collapse list-unstyled collapse-menu" id="staffManagementSubmenu">
+                    <li><a href="#" data-tab="staff-directory">Staff Directory</a></li>
+                    <li><a href="#" data-tab="add-new-staff">Add New Staff</a></li>
+                    <li><a href="#" data-tab="edit-staff-profile">Edit Staff Profile</a></li>
+                    <li><a href="#" data-tab="assign-positions-roles">Assign Positions/Roles</a></li>
+                    <li><a href="#" data-tab="staff-performance-tracking">Staff Performance Tracking</a></li>
+                </ul>
+            </li>
+            <li data-section="guardian-management">
+                <a href="#guardianManagementSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fas fa-hands-helping"></i> <span>Guardian Management</span></a>
+                <ul class="collapse list-unstyled collapse-menu" id="guardianManagementSubmenu">
+                    <li><a href="#" data-tab="guardian-directory">Guardian Directory</a></li>
+                    <li><a href="#" data-tab="add-new-guardian">Add New Guardian</a></li>
+                    <li><a href="#" data-tab="edit-guardian-profile">Edit Guardian Profile</a></li>
+                    <li><a href="#" data-tab="link-unlink-students">Link/Unlink Students</a></li>
+                </ul>
+            </li>
+            <li data-section="academic-settings">
+                <a href="#academicSettingsSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fas fa-book-open"></i> <span>Academic Settings</span></a>
+                <ul class="collapse list-unstyled collapse-menu" id="academicSettingsSubmenu">
+                    <li><a href="#" data-tab="academic-years">Academic Years</a></li>
+                    <li><a href="#" data-tab="semesters">Semesters</a></li>
+                    <li><a href="#" data-tab="marking-periods">Marking Periods</a></li>
+                    <li><a href="#" data-tab="period-transition">Period Transition</a></li>
+                    <li><a href="#" data-tab="grading-scales">Grading Scales</a></li>
+                    <li><a href="#" data-tab="period-end-reminders">Period End Reminders</a></li>
+                </ul>
+            </li>
+            <li data-section="class-management">
+                <a href="#classManagementSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fas fa-chalkboard"></i> <span>Class Management</span></a>
+                <ul class="collapse list-unstyled collapse-menu" id="classManagementSubmenu">
+                    <li><a href="#" data-tab="divisions-setup">Divisions Setup</a></li>
+                    <li><a href="#" data-tab="classes-setup">Classes Setup</a></li>
+                    <li><a href="#" data-tab="assign-class-teachers">Assign Class Teachers</a></li>
+                    <li><a href="#" data-tab="view-class-rosters">View Class Rosters</a></li>
+                </ul>
+            </li>
+            <li data-section="subject-management">
+                <a href="#subjectManagementSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fas fa-book"></i> <span>Subject Management</span></a>
+                <ul class="collapse list-unstyled collapse-menu" id="subjectManagementSubmenu">
+                    <li><a href="#" data-tab="subjects-list">Subjects List</a></li>
+                    <li><a href="#" data-tab="assign-subject-teachers">Assign Subject Teachers</a></li>
+                </ul>
+            </li>
+            <li data-section="fee-structure-setup">
+                <a href="#feeStructureSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fas fa-money-bill-wave"></i> <span>Fee Structure & Setup</span></a>
+                <ul class="collapse list-unstyled collapse-menu" id="feeStructureSubmenu">
+                    <li><a href="#" data-tab="fee-items">Fee Items</a></li>
+                    <li><a href="#" data-tab="fee-amounts-by-class">Fee Amounts by Class</a></li>
+                    <li><a href="#" data-tab="due-dates">Due Dates</a></li>
+                    <li><a href="#" data-tab="bulk-fee-allocation">Bulk Fee Allocation</a></li>
+                    <li><a href="#" data-tab="expenditure-tracking">Expenditure Tracking</a></li>
+                    <li><a href="#" data-tab="budget-management">Budget Management</a></li>
+                    <li><a href="#" data-tab="other-income-streams">Other Income Streams</a></li>
+                    <li><a href="#" data-tab="financial-reports">Financial Reports</a></li>
+                </ul>
+            </li>
+            <li data-section="payment-tracking">
+                <a href="#paymentTrackingSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fas fa-receipt"></i> <span>Payment Tracking</span></a>
+                <ul class="collapse list-unstyled collapse-menu" id="paymentTrackingSubmenu">
+                    <li><a href="#" data-tab="all-payments">All Payments</a></li>
+                    <li><a href="#" data-tab="record-new-payment">Record New Payment</a></li>
+                    <li><a href="#" data-tab="outstanding-dues-report">Outstanding Dues Report</a></li>
+                    <li><a href="#" data-tab="pending-online-payments">Pending Online Payments</a></li>
+                    <li><a href="#" data-tab="export-payment-data">Export Payment Data</a></li>
+                </ul>
+            </li>
+            <li data-section="attendance-management">
+                <a href="#attendanceManagementSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fas fa-user-check"></i> <span>Attendance Management</span></a>
+                <ul class="collapse list-unstyled collapse-menu" id="attendanceManagementSubmenu">
+                    <li><a href="#" data-tab="daily-attendance-overview">Daily Attendance Overview</a></li>
+                    <li><a href="#" data-tab="generate-attendance-reports">Generate Attendance Reports</a></li>
+                    <li><a href="#" data-tab="student-attendance-trends">Student Attendance Trends</a></li>
+                </ul>
+            </li>
+            <li data-section="event-manager">
+                <a href="#eventManagerSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fas fa-calendar-alt"></i> <span>Event Manager</span></a>
+                <ul class="collapse list-unstyled collapse-menu" id="eventManagerSubmenu">
+                    <li><a href="#" data-tab="school-calendar">School Calendar</a></li>
+                    <li><a href="#" data-tab="events-list">Events List</a></li>
+                    <li><a href="#" data-tab="event-participation-tracking">Event Participation Tracking</a></li>
+                </ul>
+            </li>
+            <li data-section="library-manager">
+                <a href="#libraryManagerSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fas fa-book-reader"></i> <span>Library Manager</span></a>
+                <ul class="collapse list-unstyled collapse-menu" id="libraryManagerSubmenu">
+                    <li><a href="#" data-tab="book-inventory">Book Inventory</a></li>
+                    <li><a href="#" data-tab="loan-management">Loan Management</a></li>
+                    <li><a href="#" data-tab="overdue-books-report">Overdue Books Report</a></li>
+                </ul>
+            </li>
+            <li data-section="discipline-logs">
+                <a href="#disciplineLogsSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fas fa-exclamation-triangle"></i> <span>Discipline Logs</span></a>
+                <ul class="collapse list-unstyled collapse-menu" id="disciplineLogsSubmenu">
+                    <li><a href="#" data-tab="all-incident-reports">All Incident Reports</a></li>
+                    <li><a href="#" data-tab="student-disciplinary-history">Student Disciplinary History</a></li>
+                </ul>
+            </li>
+            <li data-section="health-records-management">
+                <a href="#healthRecordsSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fas fa-heartbeat"></i> <span>Health Records</span></a>
+                <ul class="collapse list-unstyled collapse-menu" id="healthRecordsSubmenu">
+                    <li><a href="#" data-tab="student-health-directory">Student Health Directory</a></li>
+                    <li><a href="#" data-tab="emergency-contact-list">Emergency Contact List</a></li>
+                    <li><a href="#" data-tab="counseling-support-overview">Counseling & Support Overview</a></li>
+                </ul>
+            </li>
+            <li data-section="system-logs">
+                <a href="#systemLogsSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fas fa-clipboard-list"></i> <span>System Logs</span></a>
+                <ul class="collapse list-unstyled collapse-menu" id="systemLogsSubmenu">
+                    <li><a href="#" data-tab="user-activity-log">User Activity Log</a></li>
+                    <li><a href="#" data-tab="error-logs">Error Logs</a></li>
+                </ul>
+            </li>
+            <li data-section="backup-export">
+                <a href="#backupExportSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fas fa-database"></i> <span>Backup & Export</span></a>
+                <ul class="collapse list-unstyled collapse-menu" id="backupExportSubmenu">
+                    <li><a href="#" data-tab="database-backup">Database Backup</a></li>
+                    <li><a href="#" data-tab="export-data">Export Data</a></li>
+                    <li><a href="#" data-tab="custom-report-builder">Custom Report Builder</a></li>
+                </ul>
+            </li>
+            <li data-section="personal-profile">
+                <a href="#personalProfileSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fas fa-user-circle"></i> <span>Personal Profile</span></a>
+                <ul class="collapse list-unstyled collapse-menu" id="personalProfileSubmenu">
+                    <li><a href="#" data-tab="view-profile">View Profile</a></li>
+                    <li><a href="#" data-tab="edit-profile">Edit Profile</a></li>
+                </ul>
+            </li>
+            <li data-section="theme-settings">
+                <a href="#themeSettingsSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fas fa-palette"></i> <span>Theme Settings</span></a>
+                <ul class="collapse list-unstyled collapse-menu" id="themeSettingsSubmenu">
+                    <li><a href="#" data-tab="branding-customization">Branding Customization</a></li>
+                    <li><a href="#" data-tab="role-accent-colors">Role Accent Colors</a></li>
+                    <li><a href="#" data-tab="dashboard-layout-options">Dashboard Layout Options</a></li>
+                </ul>
+            </li>
+            <li data-section="portal-settings">
+                <a href="#portalSettingsSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fas fa-cog"></i> <span>Portal Settings</span></a>
+                <ul class="collapse list-unstyled collapse-menu" id="portalSettingsSubmenu">
+                    <li><a href="#" data-tab="email-templates">Email Templates</a></li>
+                    <li><a href="#" data-tab="notification-settings">Notification Settings</a></li>
+                    <li><a href="#" data-tab="school-information">School Information</a></li>
+                    <li><a href="#" data-tab="academic-year-transition">Academic Year Transition</a></li>
+                    <li><a href="#" data-tab="content-submission-deadlines">Content Submission Deadlines</a></li>
+                    <li><a href="#" data-tab="late-submission-management">Late Submission Management</a></li>
+                    <li><a href="#" data-tab="document-management">Document Management</a></li>
+                    <li><a href="#" data-tab="digital-signatures-document-templates">Digital Signatures & Document Templates</a></li>
+                    <li><a href="#" data-tab="sms-gateway-configuration">SMS Gateway Configuration</a></li>
+                    <li><a href="#" data-tab="grade-approval-promotions-demotions">Grade Approval & Promotions/Demotions</a></li>
+                </ul>
+            </li>
+            <li data-section="admissions-management">
+                <a href="#admissionsManagementSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fas fa-user-plus"></i> <span>Admissions Management</span></a>
+                <ul class="collapse list-unstyled collapse-menu" id="admissionsManagementSubmenu">
+                    <li><a href="#" data-tab="applicant-tracking">Applicant Tracking</a></li>
+                    <li><a href="#" data-tab="entrance-exam-scheduling-results">Entrance Exam Scheduling/Results</a></li>
+                    <li><a href="#" data-tab="interview-scheduling">Interview Scheduling</a></li>
+                    <li><a href="#" data-tab="admissions-communications">Admissions Communications</a></li>
+                </ul>
+            </li>
+            <li data-section="transportation-management">
+                <a href="#transportationManagementSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fas fa-bus"></i> <span>Transportation Management</span></a>
+                <ul class="collapse list-unstyled collapse-menu" id="transportationManagementSubmenu">
+                    <li><a href="#" data-tab="routes">Routes</a></li>
+                    <li><a href="#" data-tab="vehicles">Vehicles</a></li>
+                    <li><a href="#" data-tab="student-to-route-assignment">Student-to-Route Assignment</a></li>
+                    <li><a href="#" data-tab="transportation-fees">Transportation Fees</a></li>
+                </ul>
+            </li>
+            <li data-section="cafeteria-meal-management">
+                <a href="#cafeteriaManagementSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fas fa-utensils"></i> <span>Cafeteria/Meal Management</span></a>
+                <ul class="collapse list-unstyled collapse-menu" id="cafeteriaManagementSubmenu">
+                    <li><a href="#" data-tab="menus">Menus</a></li>
+                    <li><a href="#" data-tab="meal-plans">Meal Plans</a></li>
+                    <li><a href="#" data-tab="student-meal-enrollment">Student Meal Enrollment</a></li>
+                    <li><a href="#" data-tab="dietary-restrictions">Dietary Restrictions</a></li>
+                    <li><a href="#" data-tab="meal-sales-payments">Meal Sales/Payments</a></li>
+                </ul>
+            </li>
+            <li data-section="alumni-management">
+                <a href="#alumniManagementSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fas fa-user-friends"></i> <span>Alumni Management</span></a>
+                <ul class="collapse list-unstyled collapse-menu" id="alumniManagementSubmenu">
+                    <li><a href="#" data-tab="alumni-directory">Alumni Directory</a></li>
+                    <li><a href="#" data-tab="alumni-events">Alumni Events</a></li>
+                    <li><a href="#" data-tab="alumni-communications">Alumni Communications</a></li>
+                    <li><a href="#" data-tab="career-higher-education-tracking">Career & Higher Education Tracking</a></li>
+                </ul>
+            </li>
+            <li data-section="gallery-management">
+                <a href="#galleryManagementSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i class="fas fa-images"></i> <span>Gallery Management</span></a>
+                <ul class="collapse list-unstyled collapse-menu" id="galleryManagementSubmenu">
+                    <li><a href="#" data-tab="photo-video-albums">Photo/Video Albums</a></li>
+                    <li><a href="#" data-tab="media-upload">Media Upload</a></li>
+                    <li><a href="#" data-tab="media-approval-moderation">Media Approval/Moderation</a></li>
+                    <li><a href="#" data-tab="visibility-settings">Visibility Settings</a></li>
+                    <li><a href="#" data-tab="featured-gallery">Featured Gallery</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Page Content -->
+    <div id="content" class="main-content">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid">
+                <button type="button" id="sidebarCollapse" class="btn btn-info me-3">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h4 class="mb-0 text-primary" id="currentSectionTitle">Admin Dashboard</h4>
+
+                <div class="d-flex ms-auto">
+                    <div class="dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img src="https://via.placeholder.com/30" alt="Admin Avatar" class="rounded-circle me-2">
+                            Admin User
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="#" data-tab="view-profile">My Profile</a></li>
+                            <li><a class="dropdown-item" href="#" data-tab="notification-settings">Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="index.html">Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Tab Content -->
+        <div class="tab-content" id="nav-tabContent">
+            <!-- Dashboard Overview Tab -->
+            <div class="tab-pane fade show active" id="overview-tab" role="tabpanel" aria-labelledby="overview-tab">
+                <h4 class="mb-4 text-primary">Dashboard Overview</h4>
+
+                <!-- KPIs -->
+                <div class="row" id="kpi-cards-container">
+                    <!-- KPI cards will be loaded here by JS -->
+                </div>
+
+                <!-- Charts Section -->
+                <h5 class="mb-3 text-primary">Data Visualizations</h5>
+                <div class="row">
+                    <!-- Chart canvases will be loaded here by JS -->
+                </div>
+
+                <!-- Tables -->
+                <h5 class="mb-3 text-primary">Summary Tables & Logs</h5>
+                <div class="row">
+                    <!-- Summary tables will be loaded here by JS -->
+                </div>
+            </div>
+
+            <!-- User Management Section -->
+            <div class="tab-pane fade" id="user-directory-tab" role="tabpanel" aria-labelledby="user-directory-tab">
+                <h4 class="mb-4 text-primary">User Directory</h4>
+                <!-- User directory content will be loaded here by JS -->
+            </div>
+
+            <!-- Student Management Sections -->
+            <div class="tab-pane fade" id="student-directory-tab" role="tabpanel" aria-labelledby="student-directory-tab">
+                <h4 class="mb-4 text-primary">Student Directory</h4>
+                <!-- Student directory content will be loaded here by JS -->
+            </div>
+
+            <!-- Staff Management Sections -->
+            <div class="tab-pane fade" id="staff-directory-tab" role="tabpanel" aria-labelledby="staff-directory-tab">
+                <h4 class="mb-4 text-primary">Staff Directory</h4>
+                <!-- Staff directory content will be loaded here by JS -->
+            </div>
+
+            <!-- Guardian Management Sections -->
+            <div class="tab-pane fade" id="guardian-directory-tab" role="tabpanel" aria-labelledby="guardian-directory-tab">
+                <h4 class="mb-4 text-primary">Guardian Directory</h4>
+                <!-- Guardian directory content will be loaded here by JS -->
+            </div>
+
+            <!-- Class Management Section -->
+            <div class="tab-pane fade" id="class-management-tab" role="tabpanel" aria-labelledby="class-management-tab">
+                <h4 class="mb-4 text-primary">Class Management</h4>
+                <div class="alert alert-info">Content for this section is not yet available.</div>
+            </div>
+
+            <!-- Subject Management Section -->
+            <div class="tab-pane fade" id="subject-management-tab" role="tabpanel" aria-labelledby="subject-management-tab">
+                <h4 class="mb-4 text-primary">Subject Management</h4>
+                <div class="alert alert-info">Content for this section is not yet available.</div>
+            </div>
+
+            <!-- Fee Structure & Setup Section -->
+            <div class="tab-pane fade" id="fee-structure-setup-tab" role="tabpanel" aria-labelledby="fee-structure-setup-tab">
+                <h4 class="mb-4 text-primary">Fee Structure & Setup</h4>
+                <div class="alert alert-info">Content for this section is not yet available.</div>
+            </div>
+
+            <!-- Payment Tracking Section -->
+            <div class="tab-pane fade" id="payment-tracking-tab" role="tabpanel" aria-labelledby="payment-tracking-tab">
+                <h4 class="mb-4 text-primary">Payment Tracking</h4>
+                <div class="alert alert-info">Content for this section is not yet available.</div>
+            </div>
+
+            <!-- Attendance Management Section -->
+            <div class="tab-pane fade" id="attendance-management-tab" role="tabpanel" aria-labelledby="attendance-management-tab">
+                <h4 class="mb-4 text-primary">Attendance Management</h4>
+                <div class="alert alert-info">Content for this section is not yet available.</div>
+            </div>
+
+            <!-- Event Manager Section -->
+            <div class="tab-pane fade" id="event-manager-tab" role="tabpanel" aria-labelledby="event-manager-tab">
+                <h4 class="mb-4 text-primary">Event Manager</h4>
+                <div class="alert alert-info">Content for this section is not yet available.</div>
+            </div>
+
+            <!-- Library Manager Section -->
+            <div class="tab-pane fade" id="library-manager-tab" role="tabpanel" aria-labelledby="library-manager-tab">
+                <h4 class="mb-4 text-primary">Library Manager</h4>
+                <div class="alert alert-info">Content for this section is not yet available.</div>
+            </div>
+
+            <!-- Discipline Logs Section -->
+            <div class="tab-pane fade" id="discipline-logs-tab" role="tabpanel" aria-labelledby="discipline-logs-tab">
+                <h4 class="mb-4 text-primary">Discipline Logs</h4>
+                <div class="alert alert-info">Content for this section is not yet available.</div>
+            </div>
+
+            <!-- Health Records Management Section -->
+            <div class="tab-pane fade" id="health-records-management-tab" role="tabpanel" aria-labelledby="health-records-management-tab">
+                <h4 class="mb-4 text-primary">Health Records Management</h4>
+                <div class="alert alert-info">Content for this section is not yet available.</div>
+            </div>
+
+            <!-- System Logs Section -->
+            <div class="tab-pane fade" id="system-logs-tab" role="tabpanel" aria-labelledby="system-logs-tab">
+                <h4 class="mb-4 text-primary">System Logs</h4>
+                <div class="alert alert-info">Content for this section is not yet available.</div>
+            </div>
+
+            <!-- Backup & Export Section -->
+            <div class="tab-pane fade" id="backup-export-tab" role="tabpanel" aria-labelledby="backup-export-tab">
+                <h4 class="mb-4 text-primary">Backup & Export</h4>
+                <div class="alert alert-info">Content for this section is not yet available.</div>
+            </div>
+
+            <!-- Personal Profile Section -->
+            <div class="tab-pane fade" id="personal-profile-tab" role="tabpanel" aria-labelledby="personal-profile-tab">
+                <h4 class="mb-4 text-primary">Personal Profile</h4>
+                <div class="alert alert-info">Content for this section is not yet available.</div>
+            </div>
+
+            <!-- Theme Settings Section -->
+            <div class="tab-pane fade" id="theme-settings-tab" role="tabpanel" aria-labelledby="theme-settings-tab">
+                <h4 class="mb-4 text-primary">Theme Settings</h4>
+                <div class="alert alert-info">Content for this section is not yet available.</div>
+            </div>
+
+            <!-- Portal Settings Section -->
+            <div class="tab-pane fade" id="portal-settings-tab" role="tabpanel" aria-labelledby="portal-settings-tab">
+                <h4 class="mb-4 text-primary">Portal Settings</h4>
+                <div class="alert alert-info">Content for this section is not yet available.</div>
+            </div>
+
+            <!-- Admissions Management Section -->
+            <div class="tab-pane fade" id="admissions-management-tab" role="tabpanel" aria-labelledby="admissions-management-tab">
+                <h4 class="mb-4 text-primary">Admissions Management</h4>
+                <div class="alert alert-info">Content for this section is not yet available.</div>
+            </div>
+
+            <!-- Transportation Management Section -->
+            <div class="tab-pane fade" id="transportation-management-tab" role="tabpanel" aria-labelledby="transportation-management-tab">
+                <h4 class="mb-4 text-primary">Transportation Management</h4>
+                <div class="alert alert-info">Content for this section is not yet available.</div>
+            </div>
+
+            <!-- Cafeteria/Meal Management Section -->
+            <div class="tab-pane fade" id="cafeteria-meal-management-tab" role="tabpanel" aria-labelledby="cafeteria-meal-management-tab">
+                <h4 class="mb-4 text-primary">Cafeteria/Meal Management</h4>
+                <div class="alert alert-info">Content for this section is not yet available.</div>
+            </div>
+
+            <!-- Alumni Management Section -->
+            <div class="tab-pane fade" id="alumni-management-tab" role="tabpanel" aria-labelledby="alumni-management-tab">
+                <h4 class="mb-4 text-primary">Alumni Management</h4>
+                <div class="alert alert-info">Content for this section is not yet available.</div>
+            </div>
+
+            <!-- Gallery Management Section -->
+            <div class="tab-pane fade" id="gallery-management-tab" role="tabpanel" aria-labelledby="gallery-management-tab">
+                <h4 class="mb-4 text-primary">Gallery Management</h4>
+                <div class="alert alert-info">Content for this section is not yet available.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../src/js/main.js"></script>
+    <script src="../src/js/auth.js"></script>
+    <script src="../src/js/api.js"></script>
+</body>
+</html>

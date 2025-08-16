@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STCSS E-Portal - Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --cream-color: #F5F5DC;
+            --blue-color: #007bff;
+            --white-color: #ffffff;
+            --admin-accent: #DC3545; /* Deep Red */
+            --staff-accent: #6f42c1; /* Purple */
+            --student-accent: #28a745; /* Green */
+            --guardian-accent: #20c997; /* Teal */
+        }
+
+        body {
+            background-color: var(--cream-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .login-container {
+            background-color: var(--white-color);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .login-container h2 {
+            color: var(--blue-color);
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .login-container .form-control {
+            border-radius: 5px;
+            border: 1px solid #ced4da;
+            padding: 10px 15px;
+            margin-bottom: 20px;
+        }
+
+        .login-container .btn-primary {
+            background-color: var(--blue-color);
+            border-color: var(--blue-color);
+            padding: 12px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            width: 100%;
+        }
+
+        .login-container .btn-primary:hover {
+            background-color: #0056b3;
+            border-color: #0056b3;
+        }
+
+        .logo {
+            max-width: 120px;
+            margin-bottom: 25px;
+        }
+
+        .alert {
+            margin-top: 20px;
+            display: none; /* Hidden by default */
+        }
+    </style>
+    <link rel="stylesheet" href="../src/css/main.css">
+</head>
+<body>
+    <div class="login-container">
+        <img src="https://via.placeholder.com/100x100?text=STCSS+Logo" alt="STCSS Logo" class="logo">
+        <h2>STCSS E-Portal Login</h2>
+        <div id="login-alert" class="alert alert-danger" role="alert">
+            Invalid username or password.
+        </div>
+        <form id="loginForm">
+            <div class="mb-3">
+                <input type="text" class="form-control" id="username" placeholder="Username" required>
+            </div>
+            <div class="mb-3">
+                <input type="password" class="form-control" id="password" placeholder="Password" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.6.10/firebase-app.js";
+        import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/9.6.10/firebase-database.js";
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyDeWLfa0n7HWzxblEblUfwcnXqhiLdxCBE",
+            authDomain: "stcss-database.firebaseapp.com",
+            databaseURL: "https://stcss-database-default-rtdb.firebaseio.com",
+            projectId: "stcss-database",
+            storageBucket: "stcss-database.firebasestorage.app",
+            messagingSenderId: "867068673600",
+            appId: "1:867068673600:web:2ff6af5331c5431324e9a5"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const usernameInput = document.getElementById('username').value;
+            const passwordInput = document.getElementById('password').value;
+            const loginAlert = document.getElementById('login-alert');
+
+            loginAlert.style.display = 'none'; // Hide alert by default
+
+            try {
+                const usersRef = ref(database, 'users');
+                const snapshot = await get(usersRef);
+
+                if (snapshot.exists()) {
+                    let userFound = false;
+                    snapshot.forEach((childSnapshot) => {
+                        const user = childSnapshot.val();
+                        if (user.username === usernameInput && user.hashedPassword === passwordInput) { // In a real app, hash and compare passwords securely
+                            // Store user role in session storage (or local storage for persistence)
+                            sessionStorage.setItem('userRole', user.role);
+                            sessionStorage.setItem('associateId', user.associateId || 'N/A'); // Store associate ID if available
+                            userFound = true;
+
+                            // Redirect based on role
+                            if (user.role === 'Admin') {
+                                window.location.href = 'admin.html';
+                            } else if (user.role === 'Staff') {
+                                window.location.href = 'staff.html';
+                            } else if (user.role === 'Student') {
+                                window.location.href = 'student.html';
+                            } else if (user.role === 'Guardian') {
+                                window.location.href = 'guardian.html';
+                            } else {
+                                loginAlert.textContent = 'Unknown user role. Please contact support.';
+                                loginAlert.style.display = 'block';
+                            }
+                            return true; // Stop iterating
+                        }
+                    });
+
+                    if (!userFound) {
+                        loginAlert.textContent = 'Invalid username or password.';
+                        loginAlert.style.display = 'block';
+                    }
+                } else {
+                    loginAlert.textContent = 'No users found in the database.';
+                    loginAlert.style.display = 'block';
+                }
+            } catch (error) {
+                console.error("Login error:", error);
+                loginAlert.textContent = 'An error occurred during login. Please try again later.';
+                loginAlert.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
